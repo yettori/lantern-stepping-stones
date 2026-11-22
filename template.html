@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>등불 징검다리 · 체험판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f3dcae;--dim:#a8977a;--bg:#050a14;--card:rgba(10,16,28,.88);--amber:#ffb866}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;touch-action:manipulation}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px 0;pointer-events:none}
+#hud>*{pointer-events:auto}
+#stageLbl{font-family:'Noto Serif KR',serif;font-size:15px;letter-spacing:.08em;color:var(--dim)}
+#shards{display:flex;gap:9px;min-height:14px}
+#shards i{width:12px;height:12px;border:1.5px solid #8a7550;transform:rotate(45deg);border-radius:2px;transition:.3s}
+#shards i.on{background:var(--amber);border-color:var(--amber);box-shadow:0 0 12px 2px rgba(255,184,102,.7)}
+.ibtn{background:rgba(10,16,28,.6);color:var(--ink);border:1px solid rgba(243,220,174,.25);border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 34px);transform:translate(-50%,10px);opacity:0;transition:.4s;background:var(--card);padding:11px 18px;border-radius:14px;font-size:14px;color:var(--ink);max-width:86vw;text-align:center;pointer-events:none;border:1px solid rgba(243,220,174,.15)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,rgba(5,10,20,.35),rgba(5,10,20,.8))}
+#overlay.show{display:flex}
+.card{display:none;max-width:340px;width:100%;text-align:center;background:var(--card);border:1px solid rgba(243,220,174,.18);border-radius:22px;padding:32px 26px;backdrop-filter:blur(6px)}
+.card.show{display:block;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:30px;margin:0 0 8px;letter-spacing:.04em;text-shadow:0 0 22px rgba(255,184,102,.45)}
+h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:20px;margin:0 0 14px}
+p{margin:0 0 22px;color:var(--dim);line-height:1.7;font-size:14.5px}
+.story{font-family:'Noto Serif KR',serif;color:var(--ink);font-size:17px;line-height:1.8;margin:6px 0 26px}
+.btn{background:linear-gradient(#ffc784,#f0974a);color:#2a1a08;border:0;border-radius:999px;padding:13px 30px;font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 0 22px rgba(255,170,90,.45);font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(243,220,174,.35);box-shadow:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="stageLbl">1 / 5</div><div id="shards"></div><button class="ibtn" id="restartBtn" aria-label="다시 시작">↻</button></div>
+<div id="toast"></div>
+<div id="overlay">
+  <div class="card" id="title"><h1>등불 징검다리</h1><p>어둠 속 물 위에 돌이 떠 있다.<br>떠난 돌은 가라앉는다.<br>빛 조각을 모아 건너편 등불에 닿자.</p><button class="btn" id="startBtn">시작</button></div>
+  <div class="card" id="clear"><h2 id="clearTitle">완료</h2><div class="story" id="storyText"></div><button class="btn" id="nextBtn">다음 단계</button></div>
+  <div class="card" id="fail"><h2>디딜 돌이 없다</h2><p>괜찮아요. 바로 다시 해 볼 수 있어요.</p><button class="btn" id="retryBtn">다시 시작</button></div>
+  <div class="card" id="end"><h2>체험판은 여기까지</h2><p>이끼 돌까지 건너왔어요.<br>얼음 돌과 반딧불 돌은 다음 단계에서 만나요.</p><button class="btn ghost" id="againBtn">처음부터</button></div>
+</div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
